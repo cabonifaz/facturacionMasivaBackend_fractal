@@ -44,14 +44,15 @@ public class ReportService {
 
     this.logger.info("Lines read: {}", rows.size());
 
-    record GroupingKey(String ocOs, String collaborator) {
+    record GroupingKey(String ocOs, String collaborator, String activityPeriod) {
     }
 
     @SuppressWarnings("null")
     Map<GroupingKey, List<ActivityReportRow>> groupedData = rows.stream()
         .collect(Collectors.groupingBy(row -> new GroupingKey(
             row.getOcOs(),
-            row.getResourceName())));
+            row.getResourceName(),
+            row.getServicePeriod())));
 
     this.logger.info("Groups {} found", groupedData.size());
 
@@ -84,7 +85,9 @@ public class ReportService {
             byte[] pdfBytes = pdfService.generatePdf(pdfDto);
 
             // Create file name
-            String fileName = String.format("CELER - %s - %s.pdf", key.ocOs(), pdfDto.getCollaborator())
+            String fileName = String.format("CELER - %s - %s - %s.pdf",
+                key.ocOs(), pdfDto.getCollaborator(),
+                key.activityPeriod() == null ? "Sin periodo" : key.activityPeriod())
                 .replaceAll("[\\\\/:*?\"<>|]", "_");
 
             return FileModelDTO.builder()
