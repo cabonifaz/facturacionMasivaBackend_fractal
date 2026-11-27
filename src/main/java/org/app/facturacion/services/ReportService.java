@@ -158,7 +158,9 @@ public class ReportService {
       detail.setTicket(row.getPucharseOrder());
       detail.setOs(row.getOcOs());
       detail.setVigencia(row.getVigencia());
-      detail.setActivityPeriod(row.getServicePeriod());
+      String activityPeriod = row.getServicePeriod();
+      detail.setActivityPeriod(activityPeriod == null ? null : activityPeriod.replaceAll(
+          "(\\d{2}/\\d{2}/\\d{4})\\s*-\\s*(\\d{2}/\\d{2}/\\d{4})", "$1 -\n$2"));
 
       // The new spreadsheet already supplies the complete initiative number and
       // name in one cell, so preserve it exactly as entered.

@@ -233,7 +233,7 @@
     <tbody>
       <tr th:each="item : ${report.details}">
         <td class="center-cell nowrap" th:text="${item.os}">OC 29535</td>
-        <td class="center-cell nowrap" th:text="${item.activityPeriod}">30/04/2026</td>
+        <td class="center-cell multiline" th:text="${item.activityPeriod}">30/04/2026</td>
         <td class="center-cell multiline" th:text="${item.initiativeNumber}">Iniciativa</td>
         <td class="left-cell"><span class="multiline" th:text="${item.activities}">Actividades realizadas</span></td>
         <td class="left-cell"><span class="multiline" th:text="${item.deliverable}">Detalle de Entregable</span></td>
